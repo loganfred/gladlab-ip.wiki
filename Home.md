@@ -74,6 +74,9 @@ Here is the usage information for the `thumbs` utility.
 ```
 usage: main.py thumbs [-h] [-s SIZE] [-c CHANNEL] [-f] [-v] folder
 
+Use this utility to pre-compute thumbnails. While the draw utility will run without this step, it will be
+dramatically slower. This step can take a long time (minutes) depending on the size of the folder.
+
 positional arguments:
   folder                Folder with nd2 files
 
@@ -81,6 +84,8 @@ optional arguments:
   -h, --help            show this help message and exit
   -s SIZE, --size SIZE
   -c CHANNEL, --channel CHANNEL
+                        Numeric representation of the channel to be used. Commonly 0 or 1. Use -1 (default) for all
+                        available channels.
   -f, --force
   -v, --verbose
 ```
@@ -113,14 +118,17 @@ Here is the usage information for the `draw` utility.
 ```
 usage: main.py draw [-h] [-p PORT] [-t] [-v] folder
 
+Use this utility to draw ROI selections. Afterward, click the 'export' button to download a json file that will be
+used with the 'postprocess' utility.
+
 positional arguments:
-    folder                Folder with nd2 files
+  folder                Folder with nd2 files
 
 optional arguments:
-    -h, --help            show this help message and exit
-    -p PORT, --port PORT
-    -t, --tablet
-    -v, --verbose
+  -h, --help            show this help message and exit
+  -p PORT, --port PORT
+  -t, --tablet
+  -v, --verbose
 ```
 
 Use the `--tablet` flag if you intend to use a tablet (e.g. iPad with Apple
@@ -165,7 +173,9 @@ going on.
 Here is the usage information for the postprocess command
 
 ```
-usage: main.py postprocess [-h] [-d DEST] [-v] file
+usage: main.py postprocess [-h] [-d DEST] [-a] [-v] file
+
+Use this utility to convert a downloaded json using the 'draw' utility into a series of cropped TIFF images.
 
 positional arguments:
   file                  JSON file of export data
@@ -173,11 +183,13 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -d DEST, --dest DEST  output folder
+  -a, --all-channels    Crop ROIs for all available channels regardless of which ones were used to select the max
+                        projection
   -v, --verbose
 ```
 
 Use the `export.json` file obtained from the previous `draw` step for this
-operation.
+operation. It is often the case that users want draw a single ROI on one channel and have that be used to create an identical ROI on all other channels. Use the `-a` or `-all-channels` flag for this.
 
 **NOTE:** at present, the negative space around the lasso is replaced with the
 image `mean()`.
